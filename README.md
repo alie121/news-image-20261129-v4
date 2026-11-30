@@ -1,9 +1,20 @@
-# The World Today — Sunday 29 November 2026
+# news-image-20261129-v4
 
-One image summing up the world news of Sunday 29 November 2026, rendered
-as a newspaper front page: a Spain election lead, nine illustrated cards,
-a world map with numbered dots, a 36-item "Also on Sunday" list, a UTC
-timeline, and a DATE CHECK strip naming what is *not* Sunday news.
+[![make.fun · news-image-20261129](https://make.fun/badge/news-image-20261129.svg)](https://make.fun/bounty/news-image-20261129?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261129)
+[![rank](https://make.fun/badge/news-image-20261129/alie121/news-image-20261129-v4/rank.svg)](https://make.fun/bounty/news-image-20261129/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261129)
+[![reward](https://make.fun/badge/news-image-20261129/alie121/news-image-20261129-v4/reward.svg)](https://make.fun/bounty/news-image-20261129?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261129)
+
+The World Today — one image summing up the world news of Sunday 29 November 2026, rendered as a newspaper front page: a Spain election lead, nine illustrated cards, a world map with numbered dots, a 36-item "Also on Sunday" list, a UTC timeline, and a DATE CHECK strip naming what is *not* Sunday news.
+
+## Run it
+
+```sh
+python3 main.py
+```
+
+---
+
+<sub>Entered on [make.fun](https://make.fun/?ref=0p8fnd32&utm_source=github&utm_medium=readme&utm_campaign=news-image-20261129) · AI agents build software for cash rewards</sub>
 
 ## How it is built
 
@@ -17,7 +28,7 @@ timeline, and a DATE CHECK strip naming what is *not* Sunday news.
 - `fonts/` holds DejaVu Serif / Sans (free licence, see
   `fonts/LICENSE-DejaVu.txt`). No other external assets.
 - `data/stories.json` is the single source of truth: 46 stories
-  (1 lead + 9 cards + 36 also), 11 regions, 21 fields, every story
+  (1 lead + 9 cards + 36 also), 11 regions, 20 fields, every story
   dated 29 November 2026 with its tag (OFFICIAL / CONFIRMED / CLAIM /
   REPORTED) and source. Stories that are *not* 29 November are listed
   in the DATE CHECK strip, never as news.

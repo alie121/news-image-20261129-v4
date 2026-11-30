@@ -38,7 +38,8 @@ PINK = (243, 222, 222)
 DARKPINK = (122, 28, 33)
 WHITE = (255, 255, 255)
 DARK = (26, 26, 26)
-MAPFILL = (214, 208, 192)
+MAPSEA = (213, 226, 237)
+MAPFILL = (199, 189, 159)
 MAPLINE = (90, 86, 76)
 
 TAG_FILL = {"OFFICIAL": GREEN, "CONFIRMED": BLUE, "CLAIM": RED, "REPORTED": GREY}
@@ -299,7 +300,10 @@ def map_xy(x0, y0, w, h, lon, lat):
 
 
 def draw_map(d, x0, y0, w, h, cards):
-    d.rectangle([x0, y0, x0 + w, y0 + h], fill=PAPER, outline=LINEGREY, width=1)
+    # v5: pale-blue ocean (was the same cream as the paper, so the map
+    # washed out at 300px) and a darker tan land for contrast; the nine
+    # card pins are larger so their numbers read at small size.
+    d.rectangle([x0, y0, x0 + w, y0 + h], fill=MAPSEA, outline=LINEGREY, width=1)
     for poly in CONTINENTS.values():
         pts = [map_xy(x0, y0, w, h, lon, lat) for lon, lat in poly]
         d.polygon(pts, fill=MAPFILL, outline=MAPLINE, width=1)
@@ -311,7 +315,7 @@ def draw_map(d, x0, y0, w, h, cards):
         px, py = map_xy(x0, y0, w, h, c["lon"], c["lat"])
         px = min(max(px, x0 + 12), x0 + w - 12)
         py = min(max(py, y0 + 12), y0 + h - 12)
-        num_badge(d, int(px), int(py), c["num"], r=9)
+        num_badge(d, int(px), int(py), c["num"], r=11)
 
 
 # ---------------------------------------------------------------- layout
@@ -581,10 +585,16 @@ def main():
     y += GAP
     y = draw_cards(d, y, data["cards"])
     y += GAP
-    # map band with title
+    # map band with title + legend naming the nine pinned places (v5: the
+    # pins had no key, so at 300px they were dots without meaning)
     map_y = y
     mf = font(SANS_B, 11)
     d.text((MARGIN, map_y), "WHERE IT HAPPENED", font=mf, fill=INK)
+    lf = font(SANS, 11)
+    legend = ("1 Hormuz · 2 Kyiv · 3 Taipei · 4 Gaza · 5 Kohlu · 6 Congo · "
+              "7 Ukraine · 8 Canaveral · 9 Aleutians")
+    d.text((MARGIN + tw(d, "WHERE IT HAPPENED  ", mf), map_y),
+           legend, font=lf, fill=GREY)
     draw_map(d, MARGIN, map_y + 13, CW, MAP_H - 13, data["cards"])
     y = map_y + MAP_H
     y += GAP
